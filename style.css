@@ -180,3 +180,21 @@ article.piece .pair img{max-width:none}
 .piece .daily-head h1{margin-bottom:.3rem}
 a.back{display:inline-block;font-family:var(--ui);font-size:.8rem;letter-spacing:.04em;margin-bottom:1.5rem}
 .daily-head.solo{grid-template-columns:1fr;margin-bottom:1.5rem}
+
+/* Natale (natale.js mette data-season="natale" su <html> dall'8 dicembre al 6 gennaio): rosso di bacca al posto dell'ardesia, agrifoglio accanto al nome, neve dietro il testo. */
+:root[data-season="natale"]{--accent:#8b2e2a;--accent-ink:#ffffff;--holly:#3f6b52;--neve:#8d9b97}
+@media (prefers-color-scheme: dark){
+  :root[data-season="natale"]:not([data-theme="light"]){--accent:#e0968c;--accent-ink:#1a100f;--holly:#8fb89b;--neve:#dfe3e0}
+}
+:root[data-season="natale"][data-theme="dark"]{--accent:#e0968c;--accent-ink:#1a100f;--holly:#8fb89b;--neve:#dfe3e0}
+.agrifoglio{width:1.25em;height:.84em;margin-left:.3em;vertical-align:-.04em}
+.auguri{color:var(--accent)}
+.neve{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;overflow:hidden}
+.neve i{position:absolute;top:-20px;border-radius:50%;background:var(--neve);
+  animation:neve-giu linear infinite,neve-qua ease-in-out infinite alternate}
+.neve i.c{border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 12 L12 2M12 5.8 L9.5 3.7M12 5.8 L14.5 3.7M12 12 L20.7 7M17.4 8.9 L17.9 5.7M17.4 8.9 L20.5 10M12 12 L20.7 17M17.4 15.1 L20.5 14M17.4 15.1 L17.9 18.3M12 12 L12 22M12 18.2 L14.5 20.3M12 18.2 L9.5 20.3M12 12 L3.3 17M6.6 15.1 L6.1 18.3M6.6 15.1 L3.5 14M12 12 L3.3 7M6.6 8.9 L3.5 10M6.6 8.9 L6.1 5.7%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 12 L12 2M12 5.8 L9.5 3.7M12 5.8 L14.5 3.7M12 12 L20.7 7M17.4 8.9 L17.9 5.7M17.4 8.9 L20.5 10M12 12 L20.7 17M17.4 15.1 L20.5 14M17.4 15.1 L17.9 18.3M12 12 L12 22M12 18.2 L14.5 20.3M12 18.2 L9.5 20.3M12 12 L3.3 17M6.6 15.1 L6.1 18.3M6.6 15.1 L3.5 14M12 12 L3.3 7M6.6 8.9 L3.5 10M6.6 8.9 L6.1 5.7%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes neve-giu{to{transform:translateY(calc(100vh + 40px))}}
+@keyframes neve-qua{from{translate:-14px 0}to{translate:14px 0}}
+@media (prefers-reduced-motion:reduce){.neve{display:none}}
+.neve-btn{font:inherit;letter-spacing:inherit;color:var(--accent);background:none;border:0;border-bottom:1px solid transparent;padding:0;cursor:pointer}
+.neve-btn:hover,.neve-btn:focus-visible{border-bottom-color:currentColor}
